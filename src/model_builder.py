@@ -31,3 +31,8 @@ class DogsClassifier(nn.Module):
 			nn.Flatten(),
 			nn.Linear(in_features=hidden_units * 16 * 16, out_features= output_shape)
 		)
+	def forward(self, x):
+		x = self.conv_block1(x)
+		x = self.conv_block2(x)
+		x = self.classifier(x)
+		return x

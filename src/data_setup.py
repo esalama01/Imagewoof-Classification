@@ -4,6 +4,7 @@ from torch.utils.data import Dataset, DataLoader
 import matplotlib.pyplot as plt
 from datasets import load_dataset
 
+"""
 subset = "full_size"
 dataset = load_dataset(
     "parquet",
@@ -12,7 +13,7 @@ dataset = load_dataset(
         "validation": f"hf://datasets/frgfm/imagewoof@refs/convert/parquet/{subset}/validation/*.parquet",
     },
 )
-
+"""
 class_names = dataset["train"].features["label"].names
 train_dataset = dataset['train']
 validation_data = dataset['validation']

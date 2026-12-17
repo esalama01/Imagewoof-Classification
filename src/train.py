@@ -34,3 +34,8 @@ train_datalaoder, test_dataloader, class_names = data_setup.create_dataloaders(
     transform = data_transform,
     batch_size = BATCH_SIZE
 )
+model = model_builder.DogsClassifier(
+    input_shape = 3,
+    hidden_units = HIDDEN_UNITS,
+    output_shape = len(class_names)
+).to(device)

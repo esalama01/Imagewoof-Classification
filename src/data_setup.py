@@ -13,10 +13,10 @@ dataset = load_dataset(
         "validation": f"hf://datasets/frgfm/imagewoof@refs/convert/parquet/{subset}/validation/*.parquet",
     },
 )
-"""
 class_names = dataset["train"].features["label"].names
 train_dataset = dataset['train']
 validation_data = dataset['validation']
+"""
 
 class	dogsdataset(Dataset):
 	def __init__(self, dataset, transform = None):

@@ -2,7 +2,6 @@ import os
 from torchvision import datasets, transforms
 from torch.utils.data import Dataset, DataLoader
 import matplotlib.pyplot as plt
-from datasets import load_dataset
 
 """
 subset = "full_size"
@@ -40,7 +39,7 @@ class	dogsdataset(Dataset):
 			return self.transform(sample['image']), class_idx
 		return sample['image'], class_idx
 
-def create_dataloader(transform, batch_size, training_data, testing_data = None , num_workers = 1):
+def create_dataloader(transform, batch_size, train_data, testing_data = None , num_workers = 0):
 	train_data = dogsdataset(dataset = train_data, transform =  transform)
 	if (testing_data):
 		test_data = dogsdataset(dataset = testing_data, transform = transform)

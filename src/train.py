@@ -3,6 +3,7 @@ import os
 import torch 
 import data_setup, engine, model_builder, utils
 from torchvision import transforms
+from datasets import load_dataset
 
 NUM_EPOCHS = 5
 BATCH_SIZE = 32
@@ -28,3 +29,8 @@ data_transform = transforms.Compose([
 	transforms.Resize((64,64)),
 	transforms.ToTensor()
 ])
+train_datalaoder, test_dataloader, class_names = data_setup.create_dataloaders(
+    train_data = dataset['train'],
+    transform = data_transform,
+    batch_size = BATCH_SIZE
+)

@@ -29,7 +29,7 @@ data_transform = transforms.Compose([
 	transforms.Resize((64,64)),
 	transforms.ToTensor()
 ])
-train_datalaoder, test_dataloader, class_names = data_setup.create_dataloaders(
+train_dataloader, test_dataloader, class_names = data_setup.create_dataloaders(
     train_data = dataset['train'],
     transform = data_transform,
     batch_size = BATCH_SIZE
@@ -42,3 +42,14 @@ model = model_builder.DogsClassifier(
 
 loss_fn = torch.nn.CrossEntropyLoss()
 optimizer = torch.optim.Adam(model.parameters(), lr = LEARNING_RATE)
+
+engine.train(
+    model  = model,
+    train_dataloader = train_dataloader,
+    test_dataloader = test_dataloader,
+    loss_fn = loss_fn,
+    optimizer = optimizer,
+    epochs = NUM_EPOCHS,
+    device = device
+)
+utils.save_model(model=model, target_dir="models", model_name="dogs_classification_model.pth")

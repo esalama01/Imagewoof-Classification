@@ -39,3 +39,6 @@ model = model_builder.DogsClassifier(
     hidden_units = HIDDEN_UNITS,
     output_shape = len(class_names)
 ).to(device)
+
+loss_fn = torch.nn.CrossEntropyLoss()
+optimizer = torch.optim.Adam(model.parameters(), lr = LEARNING_RATE)

@@ -29,7 +29,7 @@ data_transform = transforms.Compose([
 	transforms.Resize((64,64)),
 	transforms.ToTensor()
 ])
-train_dataloader, test_dataloader, class_names = data_setup.create_dataloaders(
+train_dataloader, test_dataloader, class_names = data_setup.create_dataloader(
     train_data = dataset['train'],
     transform = data_transform,
     batch_size = BATCH_SIZE

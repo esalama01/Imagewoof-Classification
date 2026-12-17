@@ -20,9 +20,9 @@ validation_data = dataset['validation']
 class	dogsdataset(Dataset):
 	def __init__(self, dataset, transform = None):
 		super().__init__()
-		self.train_data = dataset['train']
+		self.train_data = dataset
 		self.transform = transform
-		self.classes = dataset['train'].features["label"].names
+		self.classes = dataset.features["label"].names
 		self.class_to_idx = {cls_name: i for i, cls_name in enumerate(self.classes)}
 	def load_image(self, index):
 		return self.train_data[index]
@@ -31,7 +31,7 @@ class	dogsdataset(Dataset):
 		plt.imshow(img)
 	def	__len__(self):
 		return len(self.train_data)
-	def __get_item(self, index):
+	def __getitem__(self, index):
 		sample = self.load_image(index)
 		class_name = self.classes[sample['label']]
 		class_idx = self.class_to_idx[class_name]

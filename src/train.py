@@ -5,10 +5,10 @@ import data_setup, engine, model_builder, utils
 from torchvision import transforms
 from datasets import load_dataset
 
-NUM_EPOCHS = 5
-BATCH_SIZE = 32
-HIDDEN_UNITS = 10
-LEARNING_RATE = 0.001
+NUM_EPOCHS = 20
+BATCH_SIZE = 64
+HIDDEN_UNITS = 32
+LEARNING_RATE = 0.01
 
 subset = "full_size"
 dataset = load_dataset(
@@ -31,6 +31,7 @@ data_transform = transforms.Compose([
 ])
 train_dataloader, test_dataloader, class_names = data_setup.create_dataloader(
     train_data = dataset['train'],
+    testing_data= dataset['validation'],
     transform = data_transform,
     batch_size = BATCH_SIZE
 )

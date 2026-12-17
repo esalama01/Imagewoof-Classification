@@ -33,11 +33,12 @@ class	dogsdataset(Dataset):
 		return len(self.train_data)
 	def __getitem__(self, index):
 		sample = self.load_image(index)
+		img = sample['image'].convert("RGB")
 		class_name = self.classes[sample['label']]
 		class_idx = self.class_to_idx[class_name]
 		if (self.transform):
-			return self.transform(sample['image']), class_idx
-		return sample['image'], class_idx
+			return self.transform(img), class_idx
+		return img, class_idx
 
 def create_dataloader(transform, batch_size, train_data, testing_data = None , num_workers = 0):
 	train_data = dogsdataset(dataset = train_data, transform =  transform)
@@ -53,14 +54,11 @@ def create_dataloader(transform, batch_size, train_data, testing_data = None , n
 		num_workers = num_workers,
 		pin_memory = True
 	)
-	if (test_data):
-		test_dataloader = DataLoader(
-			test_data,
-			batch_size = batch_size,
-			shuffle = False,
-			num_workers = num_workers,
-			pin_memory = True
-		)
-	else:
-		test_dataloader = None
+	test_dataloader = DataLoader(
+		test_data,
+		batch_size = batch_size,
+		shuffle = False,
+		num_workers = num_workers,
+		pin_memory = True
+	)
 	return train_dataloader, test_dataloader, class_names

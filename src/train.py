@@ -1,0 +1,30 @@
+
+import os 
+import torch 
+import data_setup, engine, model_builder, utils
+from torchvision import transforms
+
+NUM_EPOCHS = 5
+BATCH_SIZE = 32
+HIDDEN_UNITS = 10
+LEARNING_RATE = 0.001
+
+subset = "full_size"
+dataset = load_dataset(
+    "parquet",
+    data_files={
+        "train": f"hf://datasets/frgfm/imagewoof@refs/convert/parquet/{subset}/train/*.parquet",
+        "validation": f"hf://datasets/frgfm/imagewoof@refs/convert/parquet/{subset}/validation/*.parquet",
+    },
+)
+if torch.cuda.is_available():
+    device = "cuda"
+elif torch.backends.mps.is_available():
+    device = "mps"
+else:
+    device = "cpu"
+
+data_transform = transforms.Compose([
+	transforms.Resize((64,64)),
+	transforms.ToTensor()
+])

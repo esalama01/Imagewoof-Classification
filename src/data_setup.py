@@ -40,7 +40,7 @@ class	dogsdataset(Dataset):
 			return self.transform(sample['image']), class_idx
 		return sample['image'], class_idx
 
-def create_dataloader(transform, batch_size, training_data = train_dataset, testing_data = None , num_workers = 1):
+def create_dataloader(transform, batch_size, training_data, testing_data = None , num_workers = 1):
 	train_data = dogsdataset(dataset = train_data, transform =  transform)
 	if (testing_data):
 		test_data = dogsdataset(dataset = testing_data, transform = transform)
